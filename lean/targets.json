@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "cbc7b052192fa007f12e3128603c4c3767055ef9a9d86f5b4509b1b5dca175f9",
-      "source": {
-        "revision": "6d20dcbf0e195a08722254490da2b09f89fb83df",
-        "path": "README.md",
-        "sha256": "fd6dabf8a43466b465bfd9b5d51689a8babcc91d586ffad80b2ea25821d830fa",
-        "authors": [
-          "Akash Suresh"
-        ],
-        "locator": "OEIS A401145, revision eleven, lines sixteen through twenty nine. The shared recurrence in the Mathematica and Python programs, including the initial call.",
-        "prior_credit": "Akash Suresh supplied both recursive programs in the second revision of OEIS A401145. The recurrence states their common counting rule. Sean A. Irvine later extended the table."
-      },
       "reading": {
         "en": {
           "statement": "Fix an integer $n\\ge1$. For integers $r,k\\ge0$ and $p\\ge1$, let $C_n(r,k,p)$ count the partitions of $r$ into distinct positive parts at most $k$ for which $n+p\\prod_{x\\in\\lambda}x$ is prime, where $\\lambda$ denotes the partition. The empty partition has product $1$.\n\nThe shared counting rule applies to all these states, including states unreachable from the initial call. Write $I(v)$ for one if $v$ is prime and zero otherwise.\n\n$$C_n(0,k,p)=I(n+p).$$\n\n$$C_n(r,k,p)=\\sum_{j=1}^{\\min(r,k)} C_n(r-j,j-1,pj)\\qquad(r>0).$$\n\nThe claim includes the initial call $a(n)=C_n(n,n,1)$, where $a(n)$ counts the partitions of $n$ into distinct positive parts for which $n$ plus the product of the parts is prime.",
@@ -35,7 +23,43 @@
           "title": "互异分拆中总和加各部分之积为素数时的续计数递推式",
           "value": "递推式可以检验每个中间状态的计数含义，包括余下部分为空或上界过小而无法继续的情形。数表只检验初始调用。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "An empty suffix contributes a primality indicator. A zero cap with positive remainder gives an empty sum. A next part of one leaves cap zero.",
+        "correspondence": {
+          "conclusion": "The empty case, the largest next part recursion and equality at the initial state.",
+          "correspondence": "The partition filter bounds each remaining part and multiplies its product by the accumulated product. Both programs decrease the remainder by the selected part and set the new cap one below it. They traverse the same finite interval in opposite orders.",
+          "definitions": "Here $r$ is the remaining sum, $k$ is the largest allowed next part and $p$ is the accumulated product. The total $n$ stays fixed. An empty sum is zero.",
+          "hypotheses": "Positive total and product, arbitrary natural remainder and cap.",
+          "reviewer": "site-review-8gckvnEBpK3EZRDxYysfvQ5CTc5MkrW2s1DsqZKzG0M",
+          "scope": "All states with the given types, including those not reached from the initial call.",
+          "source_statement": "Fix an integer $n\\ge1$. For integers $r,k\\ge0$ and $p\\ge1$, let $C_n(r,k,p)$ count the partitions of $r$ into distinct positive parts at most $k$ for which $n+p\\prod_{x\\in\\lambda}x$ is prime, where $\\lambda$ denotes the partition. The empty partition has product $1$.\n\nThe shared counting rule applies to all these states, including states unreachable from the initial call. Write $I(v)$ for one if $v$ is prime and zero otherwise.\n\n$$C_n(0,k,p)=I(n+p).$$\n\n$$C_n(r,k,p)=\\sum_{j=1}^{\\min(r,k)} C_n(r-j,j-1,pj)\\qquad(r>0).$$\n\nThe claim includes the initial call $a(n)=C_n(n,n,1)$, where $a(n)$ counts the partitions of $n$ into distinct positive parts for which $n$ plus the product of the parts is prime."
+        },
+        "dependencies": "Finite partitions, products, natural number primality and finite sums.",
+        "domains": "Here $r$ is the remaining sum, $k$ is the largest allowed next part and $p$ is the accumulated product. The total $n$ stays fixed. An empty sum is zero.",
+        "evidence": {
+          "audit_sha256": "c155b2a07ceb57847091f5f97a2bbf7ff870259f24e766aee35260339735f39f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8dca737f3296d9fe55e88d2a1fff1bccfc7799a8770d0263c4af68f6ef479459"
+        },
+        "nonvacuity": "For a total of seven, choosing four leaves remainder three, cap three and product four. Exactly one continuation succeeds.",
+        "preparer": "site-publication-6d20dcbf0e195a08722254490da2b09f89fb83df",
+        "reviewer": "site-review-8gckvnEBpK3EZRDxYysfvQ5CTc5MkrW2s1DsqZKzG0M",
+        "source_sha256": "fd6dabf8a43466b465bfd9b5d51689a8babcc91d586ffad80b2ea25821d830fa",
+        "target_digest": "cbc7b052192fa007f12e3128603c4c3767055ef9a9d86f5b4509b1b5dca175f9"
+      },
+      "source": {
+        "authors": [
+          "Akash Suresh"
+        ],
+        "locator": "OEIS A401145, revision eleven, lines sixteen through twenty nine. The shared recurrence in the Mathematica and Python programs, including the initial call.",
+        "path": "README.md",
+        "prior_credit": "Akash Suresh supplied both recursive programs in the second revision of OEIS A401145. The recurrence states their common counting rule. Sean A. Irvine later extended the table.",
+        "revision": "6d20dcbf0e195a08722254490da2b09f89fb83df",
+        "sha256": "fd6dabf8a43466b465bfd9b5d51689a8babcc91d586ffad80b2ea25821d830fa"
+      },
+      "state": "ready",
+      "target_digest": "cbc7b052192fa007f12e3128603c4c3767055ef9a9d86f5b4509b1b5dca175f9"
     }
   }
 }
