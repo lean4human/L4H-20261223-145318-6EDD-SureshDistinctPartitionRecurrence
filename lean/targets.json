@@ -9,5 +9,33 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261223-145318-6EDD-SureshDistinctPartitionRecurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "cbc7b052192fa007f12e3128603c4c3767055ef9a9d86f5b4509b1b5dca175f9",
+      "source": {
+        "revision": "6d20dcbf0e195a08722254490da2b09f89fb83df",
+        "path": "README.md",
+        "sha256": "fd6dabf8a43466b465bfd9b5d51689a8babcc91d586ffad80b2ea25821d830fa",
+        "authors": [
+          "Akash Suresh"
+        ],
+        "locator": "OEIS A401145, revision eleven, lines sixteen through twenty nine. The shared recurrence in the Mathematica and Python programs, including the initial call.",
+        "prior_credit": "Akash Suresh supplied both recursive programs in the second revision of OEIS A401145. The recurrence states their common counting rule. Sean A. Irvine later extended the table."
+      },
+      "reading": {
+        "en": {
+          "statement": "Fix an integer $n\\ge1$. For integers $r,k\\ge0$ and $p\\ge1$, let $C_n(r,k,p)$ count the partitions of $r$ into distinct positive parts at most $k$ for which $n+p\\prod_{x\\in\\lambda}x$ is prime, where $\\lambda$ denotes the partition. The empty partition has product $1$.\n\nThe shared counting rule applies to all these states, including states unreachable from the initial call. Write $I(v)$ for one if $v$ is prime and zero otherwise.\n\n$$C_n(0,k,p)=I(n+p).$$\n\n$$C_n(r,k,p)=\\sum_{j=1}^{\\min(r,k)} C_n(r-j,j-1,pj)\\qquad(r>0).$$\n\nThe claim includes the initial call $a(n)=C_n(n,n,1)$, where $a(n)$ counts the partitions of $n$ into distinct positive parts for which $n$ plus the product of the parts is prime.",
+          "title": "Counting completions of a distinct partition with a prime sum plus product",
+          "value": "The recurrence tests the meaning of every intermediate count, including empty tails and part bounds that rule out all completions. The finite table only tests the initial calls."
+        },
+        "zh": {
+          "statement": "固定正整数 $n$。给定整数 $r,k\\ge0$ 和 $p\\ge1$，把 $r$ 分拆成互不相同且不超过 $k$ 的正整数。记使 $n+p\\prod_{x\\in\\lambda}x$ 为素数的分拆 $\\lambda$ 的个数为 $C_n(r,k,p)$。空分拆的积为 $1$。\n\n两段程序共用的计数规则适用于所有这些状态，包括从初始调用无法到达的状态。若 $v$ 是素数，记 $I(v)=1$，否则记 $I(v)=0$。\n\n$$C_n(0,k,p)=I(n+p).$$\n\n$$C_n(r,k,p)=\\sum_{j=1}^{\\min(r,k)} C_n(r-j,j-1,pj)\\qquad(r>0).$$\n\n初始调用满足 $a(n)=C_n(n,n,1)$，其中 $a(n)$ 是把 $n$ 分拆成互异正整数后，$n$ 加上各部分之积为素数的分拆数。",
+          "title": "互异分拆中总和加各部分之积为素数时的续计数递推式",
+          "value": "递推式可以检验每个中间状态的计数含义，包括余下部分为空或上界过小而无法继续的情形。数表只检验初始调用。"
+        }
+      }
+    }
+  }
 }
