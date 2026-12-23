@@ -1,0 +1,123 @@
+{
+  "clauses": [
+    {
+      "excerpt": "def rec(rem, m, pr):",
+      "id": "count",
+      "lean_fragment": "sureshTail (n r k p : ℕ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "j - 1",
+      "id": "distinct",
+      "lean_fragment": "Nat.Partition.distincts r",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Min[m, k]",
+      "id": "cap",
+      "lean_fragment": "∀ x ∈ t.parts, x ≤ k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "isprime(pr + n)",
+      "id": "test",
+      "lean_fragment": "Nat.Prime (n + p * t.parts.prod)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "m == 0",
+      "id": "empty",
+      "lean_fragment": "sureshTail n 0 k p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Boole[PrimeQ[p + n]]",
+      "id": "prime",
+      "lean_fragment": "if Nat.Prime (n + p) then 1 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "{j, 1, Min[m, k]}",
+      "id": "sum",
+      "lean_fragment": "∑ j ∈ Finset.Icc 1 (min r k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "b[m - j, j - 1, p*j]",
+      "id": "next",
+      "lean_fragment": "sureshTail n (r - j) (j - 1) (p * j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "return rec(n, n, 1)",
+      "id": "start",
+      "lean_fragment": "sureshCount n = sureshTail n n n 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-6d20dcbf0e195a08722254490da2b09f89fb83df",
+  "reading": {
+    "en": {
+      "contribution": "The recurrence tests the meaning of every intermediate count, including empty tails and part bounds that rule out all completions. The finite table only tests the initial calls.",
+      "credit": "Akash Suresh supplied both recursive programs in the second revision of OEIS A401145. The recurrence states their common counting rule. Sean A. Irvine later extended the table.",
+      "motivation": "What does the count returned after some parts have been selected represent?",
+      "statement": "Fix an integer $n\\ge1$. For integers $r,k\\ge0$ and $p\\ge1$, let $C_n(r,k,p)$ count the partitions of $r$ into distinct positive parts at most $k$ for which $n+p\\prod_{x\\in\\lambda}x$ is prime, where $\\lambda$ denotes the partition. The empty partition has product $1$.\n\nThe shared counting rule applies to all these states, including states unreachable from the initial call. Write $I(v)$ for one if $v$ is prime and zero otherwise.\n\n$$C_n(0,k,p)=I(n+p).$$\n\n$$C_n(r,k,p)=\\sum_{j=1}^{\\min(r,k)} C_n(r-j,j-1,pj)\\qquad(r>0).$$\n\nThe claim includes the initial call $a(n)=C_n(n,n,1)$, where $a(n)$ counts the partitions of $n$ into distinct positive parts for which $n$ plus the product of the parts is prime.",
+      "title": "Counting completions of a distinct partition with a prime sum plus product"
+    },
+    "zh": {
+      "contribution": "递推式可以检验每个中间状态的计数含义，包括余下部分为空或上界过小而无法继续的情形。数表只检验初始调用。",
+      "credit": "Akash Suresh 在 OEIS A401145 第二版给出了两段递归程序。这个递推式表述了它们共同的计数规则。Sean A. Irvine 后来扩展了数表。",
+      "motivation": "已经选取一些部分后，程序返回的数究竟在计数什么？",
+      "statement": "固定正整数 $n$。给定整数 $r,k\\ge0$ 和 $p\\ge1$，把 $r$ 分拆成互不相同且不超过 $k$ 的正整数。记使 $n+p\\prod_{x\\in\\lambda}x$ 为素数的分拆 $\\lambda$ 的个数为 $C_n(r,k,p)$。空分拆的积为 $1$。\n\n两段程序共用的计数规则适用于所有这些状态，包括从初始调用无法到达的状态。若 $v$ 是素数，记 $I(v)=1$，否则记 $I(v)=0$。\n\n$$C_n(0,k,p)=I(n+p).$$\n\n$$C_n(r,k,p)=\\sum_{j=1}^{\\min(r,k)} C_n(r-j,j-1,pj)\\qquad(r>0).$$\n\n初始调用满足 $a(n)=C_n(n,n,1)$，其中 $a(n)$ 是把 $n$ 分拆成互异正整数后，$n$ 加上各部分之积为素数的分拆数。",
+      "title": "互异分拆中总和加各部分之积为素数时的续计数递推式"
+    }
+  },
+  "repository": "lean4human/L4H-20261223-145318-6EDD-SureshDistinctPartitionRecurrence",
+  "review_scope": {
+    "boundary_cases": "An empty suffix contributes a primality indicator. A zero cap with positive remainder gives an empty sum. A next part of one leaves cap zero.",
+    "correspondence": {
+      "conclusion": "The empty case, the largest next part recursion and equality at the initial state.",
+      "correspondence": "The partition filter bounds each remaining part and multiplies its product by the accumulated product. Both programs decrease the remainder by the selected part and set the new cap one below it. They traverse the same finite interval in opposite orders.",
+      "definitions": "Here $r$ is the remaining sum, $k$ is the largest allowed next part and $p$ is the accumulated product. The total $n$ stays fixed. An empty sum is zero.",
+      "hypotheses": "Positive total and product, arbitrary natural remainder and cap.",
+      "reviewer": "site-review-8gckvnEBpK3EZRDxYysfvQ5CTc5MkrW2s1DsqZKzG0M",
+      "scope": "All states with the given types, including those not reached from the initial call.",
+      "source_statement": "Fix an integer $n\\ge1$. For integers $r,k\\ge0$ and $p\\ge1$, let $C_n(r,k,p)$ count the partitions of $r$ into distinct positive parts at most $k$ for which $n+p\\prod_{x\\in\\lambda}x$ is prime, where $\\lambda$ denotes the partition. The empty partition has product $1$.\n\nThe shared counting rule applies to all these states, including states unreachable from the initial call. Write $I(v)$ for one if $v$ is prime and zero otherwise.\n\n$$C_n(0,k,p)=I(n+p).$$\n\n$$C_n(r,k,p)=\\sum_{j=1}^{\\min(r,k)} C_n(r-j,j-1,pj)\\qquad(r>0).$$\n\nThe claim includes the initial call $a(n)=C_n(n,n,1)$, where $a(n)$ counts the partitions of $n$ into distinct positive parts for which $n$ plus the product of the parts is prime."
+    },
+    "dependencies": "Finite partitions, products, natural number primality and finite sums.",
+    "domains": "Here $r$ is the remaining sum, $k$ is the largest allowed next part and $p$ is the accumulated product. The total $n$ stays fixed. An empty sum is zero.",
+    "nonvacuity": "For a total of seven, choosing four leaves remainder three, cap three and product four. Exactly one continuation succeeds.",
+    "preparer": "site-publication-6d20dcbf0e195a08722254490da2b09f89fb83df",
+    "reviewer": "site-review-8gckvnEBpK3EZRDxYysfvQ5CTc5MkrW2s1DsqZKzG0M",
+    "source_sha256": "fd6dabf8a43466b465bfd9b5d51689a8babcc91d586ffad80b2ea25821d830fa",
+    "target_digest": "cbc7b052192fa007f12e3128603c4c3767055ef9a9d86f5b4509b1b5dca175f9"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Akash Suresh"
+    ],
+    "locator": "OEIS A401145, revision eleven, lines sixteen through twenty nine. The shared recurrence in the Mathematica and Python programs, including the initial call.",
+    "path": "README.md",
+    "prior_credit": "Akash Suresh supplied both recursive programs in the second revision of OEIS A401145. The recurrence states their common counting rule. Sean A. Irvine later extended the table.",
+    "revision": "6d20dcbf0e195a08722254490da2b09f89fb83df",
+    "sha256": "fd6dabf8a43466b465bfd9b5d51689a8babcc91d586ffad80b2ea25821d830fa"
+  },
+  "source_digest": "fd6dabf8a43466b465bfd9b5d51689a8babcc91d586ffad80b2ea25821d830fa",
+  "sources": {
+    "README.md": {
+      "sha256": "fd6dabf8a43466b465bfd9b5d51689a8babcc91d586ffad80b2ea25821d830fa"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.Enumerative.Partition.Basic\nimport Mathlib.Data.Nat.Prime.Basic\nimport Mathlib.Order.Interval.Finset.Nat\nimport Mathlib.Algebra.BigOperators.Group.Finset.Basic\n\nopen scoped Classical\n\nnoncomputable def sureshTail (n r k p : ℕ) : ℕ :=\n  ((Nat.Partition.distincts r).filter fun t =>\n    (∀ x ∈ t.parts, x ≤ k) ∧ Nat.Prime (n + p * t.parts.prod)).card\n\nnoncomputable def sureshCount (n : ℕ) : ℕ :=\n  ((Nat.Partition.distincts n).filter fun t => Nat.Prime (n + t.parts.prod)).card\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n →\n    (∀ k p : ℕ, 1 ≤ p → sureshTail n 0 k p = if Nat.Prime (n + p) then 1 else 0) ∧\n    (∀ r k p : ℕ, 1 ≤ r → 1 ≤ p →\n      sureshTail n r k p =\n        ∑ j ∈ Finset.Icc 1 (min r k), sureshTail n (r - j) (j - 1) (p * j)) ∧\n    sureshCount n = sureshTail n n n 1\n",
+    "state": "preparing",
+    "target_digest": "cbc7b052192fa007f12e3128603c4c3767055ef9a9d86f5b4509b1b5dca175f9"
+  },
+  "target_id": "proposition"
+}
