@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A zero remaining sum has exactly the empty partition. If the cap is zero with positive remaining sum, both sides of the recurrence vanish.",
+      "clause": "count",
+      "conclusion": "The original input stays fixed while the partial product multiplies the product of the remaining partition.",
+      "definitions": "The tail counts distinct partitions of the remaining sum whose parts are at most the cap, with the fixed original input and product multiplier.",
+      "dependencies": "Every nonempty distinct partition has one largest part. Deleting it leaves smaller parts and distributes the product factor exactly as in the recurrence.",
+      "hypotheses": "The product multiplier is positive because the initial multiplier is one and each recursive choice is a positive part.",
+      "nonvacuity": "The independent direct enumerator checks small capped states including empty and infeasible ones, and reproduces the displayed partition results.",
+      "quantifiers": "The recurrence quantifies over the original positive input, the remaining sum, the maximum remaining part and a positive product multiplier.",
+      "scope_and_credit": "Suresh's Mathematica and Python programs in lines sixteen to twenty nine use the same positive largest-part recursion and initial multiplier one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero remaining sum has exactly the empty partition. If the cap is zero with positive remaining sum, both sides of the recurrence vanish.",
+      "clause": "distinct",
+      "conclusion": "The tail Finset consists of unordered partitions with distinct positive parts, counted as completion objects.",
+      "definitions": "The tail counts distinct partitions of the remaining sum whose parts are at most the cap, with the fixed original input and product multiplier.",
+      "dependencies": "Every nonempty distinct partition has one largest part. Deleting it leaves smaller parts and distributes the product factor exactly as in the recurrence.",
+      "hypotheses": "The product multiplier is positive because the initial multiplier is one and each recursive choice is a positive part.",
+      "nonvacuity": "The independent direct enumerator checks small capped states including empty and infeasible ones, and reproduces the displayed partition results.",
+      "quantifiers": "The recurrence quantifies over the original positive input, the remaining sum, the maximum remaining part and a positive product multiplier.",
+      "scope_and_credit": "Suresh's Mathematica and Python programs in lines sixteen to twenty nine use the same positive largest-part recursion and initial multiplier one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero remaining sum has exactly the empty partition. If the cap is zero with positive remaining sum, both sides of the recurrence vanish.",
+      "clause": "cap",
+      "conclusion": "The maximum part bound applies to every remaining part and becomes one less than a chosen part.",
+      "definitions": "The tail counts distinct partitions of the remaining sum whose parts are at most the cap, with the fixed original input and product multiplier.",
+      "dependencies": "Every nonempty distinct partition has one largest part. Deleting it leaves smaller parts and distributes the product factor exactly as in the recurrence.",
+      "hypotheses": "The product multiplier is positive because the initial multiplier is one and each recursive choice is a positive part.",
+      "nonvacuity": "The independent direct enumerator checks small capped states including empty and infeasible ones, and reproduces the displayed partition results.",
+      "quantifiers": "The recurrence quantifies over the original positive input, the remaining sum, the maximum remaining part and a positive product multiplier.",
+      "scope_and_credit": "Suresh's Mathematica and Python programs in lines sixteen to twenty nine use the same positive largest-part recursion and initial multiplier one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero remaining sum has exactly the empty partition. If the cap is zero with positive remaining sum, both sides of the recurrence vanish.",
+      "clause": "test",
+      "conclusion": "The original input stays fixed while the partial product multiplies the product of the remaining partition.",
+      "definitions": "The tail counts distinct partitions of the remaining sum whose parts are at most the cap, with the fixed original input and product multiplier.",
+      "dependencies": "Every nonempty distinct partition has one largest part. Deleting it leaves smaller parts and distributes the product factor exactly as in the recurrence.",
+      "hypotheses": "The product multiplier is positive because the initial multiplier is one and each recursive choice is a positive part.",
+      "nonvacuity": "The independent direct enumerator checks small capped states including empty and infeasible ones, and reproduces the displayed partition results.",
+      "quantifiers": "The recurrence quantifies over the original positive input, the remaining sum, the maximum remaining part and a positive product multiplier.",
+      "scope_and_credit": "Suresh's Mathematica and Python programs in lines sixteen to twenty nine use the same positive largest-part recursion and initial multiplier one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero remaining sum has exactly the empty partition. If the cap is zero with positive remaining sum, both sides of the recurrence vanish.",
+      "clause": "empty",
+      "conclusion": "At zero remaining sum the sole partition is empty with product one and satisfies every part cap.",
+      "definitions": "The tail counts distinct partitions of the remaining sum whose parts are at most the cap, with the fixed original input and product multiplier.",
+      "dependencies": "Every nonempty distinct partition has one largest part. Deleting it leaves smaller parts and distributes the product factor exactly as in the recurrence.",
+      "hypotheses": "The product multiplier is positive because the initial multiplier is one and each recursive choice is a positive part.",
+      "nonvacuity": "The independent direct enumerator checks small capped states including empty and infeasible ones, and reproduces the displayed partition results.",
+      "quantifiers": "The recurrence quantifies over the original positive input, the remaining sum, the maximum remaining part and a positive product multiplier.",
+      "scope_and_credit": "Suresh's Mathematica and Python programs in lines sixteen to twenty nine use the same positive largest-part recursion and initial multiplier one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero remaining sum has exactly the empty partition. If the cap is zero with positive remaining sum, both sides of the recurrence vanish.",
+      "clause": "prime",
+      "conclusion": "The original input stays fixed while the partial product multiplies the product of the remaining partition.",
+      "definitions": "The tail counts distinct partitions of the remaining sum whose parts are at most the cap, with the fixed original input and product multiplier.",
+      "dependencies": "Every nonempty distinct partition has one largest part. Deleting it leaves smaller parts and distributes the product factor exactly as in the recurrence.",
+      "hypotheses": "The product multiplier is positive because the initial multiplier is one and each recursive choice is a positive part.",
+      "nonvacuity": "The independent direct enumerator checks small capped states including empty and infeasible ones, and reproduces the displayed partition results.",
+      "quantifiers": "The recurrence quantifies over the original positive input, the remaining sum, the maximum remaining part and a positive product multiplier.",
+      "scope_and_credit": "Suresh's Mathematica and Python programs in lines sixteen to twenty nine use the same positive largest-part recursion and initial multiplier one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero remaining sum has exactly the empty partition. If the cap is zero with positive remaining sum, both sides of the recurrence vanish.",
+      "clause": "sum",
+      "conclusion": "Every nonempty completion has one largest part from one through the smaller of the remaining sum and the cap.",
+      "definitions": "The tail counts distinct partitions of the remaining sum whose parts are at most the cap, with the fixed original input and product multiplier.",
+      "dependencies": "Every nonempty distinct partition has one largest part. Deleting it leaves smaller parts and distributes the product factor exactly as in the recurrence.",
+      "hypotheses": "The product multiplier is positive because the initial multiplier is one and each recursive choice is a positive part.",
+      "nonvacuity": "The independent direct enumerator checks small capped states including empty and infeasible ones, and reproduces the displayed partition results.",
+      "quantifiers": "The recurrence quantifies over the original positive input, the remaining sum, the maximum remaining part and a positive product multiplier.",
+      "scope_and_credit": "Suresh's Mathematica and Python programs in lines sixteen to twenty nine use the same positive largest-part recursion and initial multiplier one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero remaining sum has exactly the empty partition. If the cap is zero with positive remaining sum, both sides of the recurrence vanish.",
+      "clause": "next",
+      "conclusion": "Removing the largest part subtracts its value from the remaining sum, lowers the cap and multiplies the product multiplier.",
+      "definitions": "The tail counts distinct partitions of the remaining sum whose parts are at most the cap, with the fixed original input and product multiplier.",
+      "dependencies": "Every nonempty distinct partition has one largest part. Deleting it leaves smaller parts and distributes the product factor exactly as in the recurrence.",
+      "hypotheses": "The product multiplier is positive because the initial multiplier is one and each recursive choice is a positive part.",
+      "nonvacuity": "The independent direct enumerator checks small capped states including empty and infeasible ones, and reproduces the displayed partition results.",
+      "quantifiers": "The recurrence quantifies over the original positive input, the remaining sum, the maximum remaining part and a positive product multiplier.",
+      "scope_and_credit": "Suresh's Mathematica and Python programs in lines sixteen to twenty nine use the same positive largest-part recursion and initial multiplier one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero remaining sum has exactly the empty partition. If the cap is zero with positive remaining sum, both sides of the recurrence vanish.",
+      "clause": "start",
+      "conclusion": "In an initial call the cap and remaining sum both equal the input and the product multiplier is one.",
+      "definitions": "The tail counts distinct partitions of the remaining sum whose parts are at most the cap, with the fixed original input and product multiplier.",
+      "dependencies": "Every nonempty distinct partition has one largest part. Deleting it leaves smaller parts and distributes the product factor exactly as in the recurrence.",
+      "hypotheses": "The product multiplier is positive because the initial multiplier is one and each recursive choice is a positive part.",
+      "nonvacuity": "The independent direct enumerator checks small capped states including empty and infeasible ones, and reproduces the displayed partition results.",
+      "quantifiers": "The recurrence quantifies over the original positive input, the remaining sum, the maximum remaining part and a positive product multiplier.",
+      "scope_and_credit": "Suresh's Mathematica and Python programs in lines sixteen to twenty nine use the same positive largest-part recursion and initial multiplier one.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8dca737f3296d9fe55e88d2a1fff1bccfc7799a8770d0263c4af68f6ef479459",
+  "repository": "lean4human/L4H-20261223-145318-6EDD-SureshDistinctPartitionRecurrence",
+  "reviewer_operation": "site-review-8gckvnEBpK3EZRDxYysfvQ5CTc5MkrW2s1DsqZKzG0M",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The recurrence quantifies over the original positive input, the remaining sum, the maximum remaining part and a positive product multiplier. The base case, disjoint decomposition by the largest part, and the initial argument of the program are each included. Suresh's Mathematica and Python programs in lines sixteen to twenty nine use the same positive largest-part recursion and initial multiplier one.",
+  "source_digest": "fd6dabf8a43466b465bfd9b5d51689a8babcc91d586ffad80b2ea25821d830fa",
+  "target_id": "proposition"
+}
